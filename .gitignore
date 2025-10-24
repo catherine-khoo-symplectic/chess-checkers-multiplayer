@@ -4,6 +4,13 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# TypeScript compilation artifacts
+dist/
+build/
+*.d.ts
+*.js.map
+*.tsbuildinfo
+
 # Runtime data
 pids
 *.pid
@@ -104,7 +111,12 @@ Thumbs.db
 # Backup files
 *.backup
 *_corrupted.*
+*_backup.*
 main_corrupted.css
+
+# Debug and development files
+debug.html
+debug/
 
 # Log files
 *.log
@@ -112,3 +124,6 @@ main_corrupted.css
 # Temporary files
 tmp/
 temp/
+
+# TypeScript configuration (if not needed)
+tsconfig.json
