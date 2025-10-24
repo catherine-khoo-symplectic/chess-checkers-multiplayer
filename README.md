@@ -25,11 +25,20 @@ A complete modular turn-based board game implementation featuring both Checkers 
 - **Minimax Algorithm** with alpha-beta pruning
 - **Timeout Protection** to prevent AI freezing
 
+### Real-Time Multiplayer ✅ 🆕
+- **WebSocket-Based Online Play** with instant move synchronization
+- **Room-Based System** with 6-character room codes for easy joining
+- **Host & Join Modes** - create rooms or join existing games
+- **Smart UI Indicators** - see room ID, turn status, and player roles
+- **Real-Time Player Detection** - know when opponents join/leave
+- **Server-Side Validation** - fair play with move verification
+- **Cross-Platform Compatible** - play between different devices
+
 ### Advanced Features ✅
 - **Per-Move Hints** with strategic suggestions
-- **Move History** with PGN export and statistics
-- **Solo Play Mode** against AI opponents
-- **Icon-Based UI** with tooltips and modern design
+- **Move History** with comprehensive game statistics
+- **Multiple Game Modes** - Human vs Human, AI, or Online Multiplayer
+- **Icon-Based UI** with tooltips and modern responsive design
 - **Drag & Drop** with full mouse and touch support
 
 ### Architecture ✅
@@ -47,6 +56,7 @@ A complete modular turn-based board game implementation featuring both Checkers 
 
 ### Running the Game
 
+#### For Local/AI Games:
 1. **Start the development server:**
    ```bash
    python -m http.server 8000
@@ -56,8 +66,24 @@ A complete modular turn-based board game implementation featuring both Checkers 
 2. **Open the game:**
    Navigate to `http://localhost:8000` in your web browser
 
-3. **Run tests:**
-   Navigate to `http://localhost:8000/tests/test-runner.html`
+#### For Multiplayer Online Games:
+1. **Start the WebSocket server:**
+   ```bash
+   cd server
+   npm install
+   node server.js
+   ```
+
+2. **Open the game:**
+   Navigate to `http://localhost:3001` in your web browser
+
+3. **Create or Join Games:**
+   - Select "Multiplayer (Host)" to create a room and get a room code
+   - Select "Multiplayer (Join)" and enter a room code to join an existing game
+   - Share room codes with friends to play together in real-time
+
+#### Testing:
+- Navigate to `http://localhost:8000/tests/test-runner.html` for unit tests
 
 ## How to Play Checkers
 
@@ -80,6 +106,7 @@ A complete modular turn-based board game implementation featuring both Checkers 
 
 ## Game Controls
 
+### Local/AI Games:
 - **Click to select** a piece, then click destination square
 - **Drag and drop** pieces to move them
 - **New Game** button to restart
@@ -89,19 +116,39 @@ A complete modular turn-based board game implementation featuring both Checkers 
 - **Hint System** for strategic move suggestions
 - **Move History** with export and analysis
 
+### Multiplayer Games:
+- **Game Mode Selection** - Choose "Multiplayer (Host)" or "Multiplayer (Join)"
+- **Room Code System** - 6-character codes for easy game joining
+- **Live Room Display** - Always see which room you're in during gameplay
+- **Turn Indicators** - Clear "You" and "Opponent" labels show whose turn it is
+- **Real-Time Moves** - Opponent moves appear instantly with smooth animations
+- **Connection Status** - Visual feedback for connection and game states
+- **Player Management** - See when players join, leave, or disconnect
+
+### Multiplayer UI Features:
+- **Smart Player Display**: Shows "White (You)" or "Black (Opponent)" instead of generic labels
+- **Room Code Visibility**: Room ID always visible in the game info bar during multiplayer
+- **Turn-Based Validation**: Only the current player can make moves, with clear visual feedback
+- **Server-Side Synchronization**: All moves validated and synchronized through WebSocket server
+
 ## Project Structure
 
 ```
-AIHack/
+chess-checkers-multiplayer/
 ├── index.html              # Main game page
+├── server/                 # WebSocket multiplayer server
+│   ├── server.js           # Node.js WebSocket server
+│   ├── package.json        # Server dependencies
+│   └── node_modules/       # Server packages
 ├── styles/
-│   └── main.css            # Game styling
+│   └── main.css            # Modern responsive game styling
 ├── js/
 │   ├── app.js              # Main application entry
 │   ├── core/               # Core game engine
 │   │   ├── board.js        # Board management
 │   │   ├── piece.js        # Base piece class
-│   │   └── gameEngine.js   # Game logic engine
+│   │   ├── gameEngine.js   # Game logic engine
+│   │   └── multiplayerManager.js  # WebSocket client for real-time play
 │   ├── games/              # Game implementations
 │   │   ├── checkers/       # Checkers-specific code
 │   │   │   ├── checkersGame.js    # Checkers game logic
@@ -113,11 +160,13 @@ AIHack/
 │   │   ├── checkersAI.js   # Checkers AI opponent
 │   │   └── chessAI.js      # Chess AI opponent
 │   └── ui/                 # User interface
-│       ├── boardRenderer.js       # Board display
-│       └── eventHandlers.js       # User interactions
-└── tests/
-    ├── test-runner.html    # Test interface
-    └── tests.js            # Unit tests
+│       ├── boardRenderer.js       # Board display with animations
+│       └── eventHandlers.js       # User interactions & multiplayer UI
+├── tests/
+│   ├── test-runner.html    # Test interface
+│   └── tests.js            # Unit tests
+└── .vscode/
+    └── tasks.json          # VS Code development tasks
 ```
 
 ## Architecture Design
@@ -136,6 +185,14 @@ AIHack/
 - **CheckersPiece**: Extends Piece with checkers movement patterns
 - **ChessGame**: Extends GameEngine with full chess rule implementation
 - **ChessPiece**: Extends Piece with all six chess piece types
+
+### Multiplayer Architecture
+
+- **MultiplayerManager**: WebSocket client handling real-time communication
+- **Server-Side Validation**: Node.js server validates all moves before broadcasting
+- **Real-Time Rendering**: Moves synchronized and rendered instantly across all clients
+- **Room Management**: Server manages game rooms with unique codes and player tracking
+- **State Synchronization**: Game state kept consistent across all connected players
 
 ### Adding New Games
 
@@ -186,6 +243,28 @@ Test coverage includes:
 - **Checkmate**: Opponent's king is in check with no escape
 - **Stalemate**: Results in a draw when no legal moves available
 - **Draw Conditions**: Threefold repetition, fifty-move rule
+
+## Multiplayer Rendering & Synchronization
+
+### Real-Time Move Synchronization
+The multiplayer system uses a sophisticated client-server architecture for seamless real-time gameplay:
+
+1. **Client-Side Validation**: Moves are validated locally before sending to prevent invalid attempts
+2. **Server Authority**: All moves are re-validated on the server to ensure fair play
+3. **Broadcast System**: Valid moves are broadcast to all players in the room instantly
+4. **Render Pipeline**: Received moves trigger smooth animations and UI updates
+
+### UI State Management
+- **Turn-Based Display**: UI clearly shows whose turn it is with "(You)" and "(Opponent)" indicators
+- **Room Awareness**: Players always see which room they're in via the room code display
+- **Connection States**: Visual feedback for connecting, connected, and disconnected states
+- **Player-Specific Views**: Each player sees the game from their perspective with appropriate labels
+
+### Technical Implementation
+- **WebSocket Protocol**: Real-time bidirectional communication between clients and server
+- **Event-Driven Architecture**: Move events trigger cascading updates across the UI
+- **State Reconciliation**: Server acts as single source of truth for game state
+- **Error Handling**: Graceful handling of connection issues and invalid moves
 
 ## Future Enhancements
 
