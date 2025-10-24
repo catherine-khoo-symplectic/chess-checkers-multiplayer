@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Board Game - Checkers & Chess</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>Board Game</h1>
+            <div class="game-selects">
+                <div class="select-group">
+                    <label for="game-type">Game</label>
+                    <select id="game-type" title="Game Type">
+                        <option value="checkers">Checkers</option>
+                        <option value="chess" selected>Chess</option>
+                    </select>
+                </div>
+                <div class="select-group">
+                    <label for="game-mode">Opponent</label>
+                    <select id="game-mode" title="Game Mode">
+                        <option value="human-vs-human" selected>Human</option>
+                        <option value="multiplayer-host">Multiplayer (Host)</option>
+                        <option value="multiplayer-join">Multiplayer (Join)</option>
+                        <option value="human-vs-ai-easy">AI (Easy)</option>
+                        <option value="human-vs-ai-normal">AI (Normal)</option>
+                        <option value="human-vs-ai-hard">AI (Hard)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="game-info">
+                <div class="current-player">
+                    Current Player: <span id="current-player">Player 1</span>
+                </div>
+                <div class="game-status">
+                    Status: <span id="game-status">Playing</span>
+                </div>
+                <div class="room-info" id="room-info" style="display: none;">
+                    Room: <span id="room-display">-</span>
+                </div>
+            </div>
+        </header>
+        
+        <main>
+            <div class="board-container">
+                <div id="game-board" class="board"></div>
+            </div>
+            
+            <div class="controls">
+                <button id="new-game-btn" class="icon-btn" title="New Game">
+                    <span class="icon">🔄</span>
+                </button>
+                <button id="undo-btn" class="icon-btn" title="Undo Move" disabled>
+                    <span class="icon">↶</span>
+                </button>
+                <button id="hint-btn" class="icon-btn" title="Get Hint">
+                    <span class="icon">💡</span>
+                </button>
+                <button id="history-btn" class="icon-btn" title="Move History">
+                    <span class="icon">📜</span>
+                </button>
+                <button id="draw-btn" class="icon-btn chess-only" title="Offer Draw" style="display: none;">
+                    <span class="icon">🤝</span>
+                </button>
+                <button id="resign-btn" class="icon-btn chess-only" title="Resign" style="display: none;">
+                    <span class="icon">🏳️</span>
+                </button>
+            </div>
+            
+            <div id="hint-display" class="hint-display" style="display: none;">
+                <div class="hint-content">
+                    <span id="hint-text"></span>
+                    <button id="hide-hint-btn" class="hint-close">×</button>
+                </div>
+            </div>
+
+            <!-- Multiplayer Connection Panel -->
+            <div id="multiplayer-panel" class="multiplayer-panel" style="display: none;">
+                <div class="multiplayer-content">
+                    <div id="multiplayer-host" class="multiplayer-mode" style="display: none;">
+                        <h3>🎮 Host Multiplayer Game</h3>
+                        <p>Share this room code with your opponent:</p>
+                        <div class="room-code">
+                            <input type="text" id="room-code" readonly>
+                            <button id="copy-room-code" class="copy-btn">📋</button>
+                        </div>
+                        <div class="connection-status">
+                            <span id="host-status">Waiting for opponent to join...</span>
+                        </div>
+                    </div>
+                    
+                    <div id="multiplayer-join" class="multiplayer-mode" style="display: none;">
+                        <h3>🔗 Join Multiplayer Game</h3>
+                        <p>Enter the room code provided by the host:</p>
+                        <div class="join-controls">
+                            <input type="text" id="join-room-code" placeholder="Enter room code">
+                            <button id="join-game-btn">Join Game</button>
+                        </div>
+                        <div class="connection-status">
+                            <span id="join-status">Enter room code to connect</span>
+                        </div>
+                    </div>
+                    
+                    <button id="close-multiplayer-panel" class="close-btn">×</button>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Move History Modal -->
+        <div id="history-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Move History</h2>
+                    <button id="close-history-btn" class="modal-close">×</button>
+                </div>
+                <div class="modal-body">
+                    <div id="history-content" class="history-content">
+                        <p class="no-moves">No moves yet - start playing!</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="export-history-btn" class="secondary-btn">Export PGN</button>
+                    <button id="clear-history-btn" class="secondary-btn">Clear History</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Engine Scripts -->
+    <script src="js/core/board.js"></script>
+    <script src="js/core/piece.js"></script>
+    <script src="js/core/gameEngine.js"></script>
+    <script src="js/core/multiplayerManager.js"></script>
+    
+    <!-- Game Implementations -->
+    <script src="js/games/checkers/checkersPiece.js"></script>
+    <script src="js/games/checkers/checkersGame.js"></script>
+    <script src="js/games/chess/chessPiece.js"></script>
+    <script src="js/games/chess/chessGame.js"></script>
+    
+    <!-- AI Implementation -->
+    <script src="js/ai/checkersAI.js"></script>
+    <script src="js/ai/chessAI.js"></script>
+    
+    <!-- UI and Main App -->
+    <script src="js/ui/boardRenderer.js"></script>
+    <script src="js/ui/eventHandlers.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
